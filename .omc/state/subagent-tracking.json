@@ -1,0 +1,125 @@
+{
+  "agents": [
+    {
+      "agent_id": "ad0a8218738da6241",
+      "agent_type": "oh-my-claudecode:researcher",
+      "started_at": "2026-03-17T04:27:20.449Z",
+      "parent_mode": "autopilot",
+      "status": "failed",
+      "completed_at": "2026-03-17T05:18:07.783Z",
+      "duration_ms": 3047334
+    },
+    {
+      "agent_id": "aff061e9b3d11c7eb",
+      "agent_type": "oh-my-claudecode:researcher",
+      "started_at": "2026-03-17T04:27:24.697Z",
+      "parent_mode": "autopilot",
+      "status": "failed",
+      "completed_at": "2026-03-17T05:09:38.652Z",
+      "duration_ms": 2533955
+    },
+    {
+      "agent_id": "a367d0e5451bee66a",
+      "agent_type": "oh-my-claudecode:analyst",
+      "started_at": "2026-03-17T04:27:33.147Z",
+      "parent_mode": "autopilot",
+      "status": "failed",
+      "completed_at": "2026-03-17T04:31:07.809Z",
+      "duration_ms": 214662
+    },
+    {
+      "agent_id": "aa38cb223f9a91f8d",
+      "agent_type": "oh-my-claudecode:architect",
+      "started_at": "2026-03-17T05:19:54.775Z",
+      "parent_mode": "autopilot",
+      "status": "failed",
+      "completed_at": "2026-03-17T05:22:36.811Z",
+      "duration_ms": 162036
+    },
+    {
+      "agent_id": "a863670bcdbee5bb7",
+      "agent_type": "oh-my-claudecode:executor",
+      "started_at": "2026-03-17T05:24:07.994Z",
+      "parent_mode": "autopilot",
+      "status": "failed",
+      "completed_at": "2026-03-17T05:25:56.006Z",
+      "duration_ms": 108012
+    },
+    {
+      "agent_id": "a072cb3756b7174f8",
+      "agent_type": "oh-my-claudecode:executor",
+      "started_at": "2026-03-17T05:24:25.500Z",
+      "parent_mode": "autopilot",
+      "status": "failed",
+      "completed_at": "2026-03-17T05:25:29.540Z",
+      "duration_ms": 64040
+    },
+    {
+      "agent_id": "a16366ccf70de7217",
+      "agent_type": "oh-my-claudecode:executor-high",
+      "started_at": "2026-03-17T05:27:15.154Z",
+      "parent_mode": "autopilot",
+      "status": "failed",
+      "completed_at": "2026-03-17T05:41:49.084Z",
+      "duration_ms": 873930
+    },
+    {
+      "agent_id": "a8587b0883d38be01",
+      "agent_type": "oh-my-claudecode:executor-high",
+      "started_at": "2026-03-17T05:28:14.598Z",
+      "parent_mode": "autopilot",
+      "status": "failed",
+      "completed_at": "2026-03-17T05:41:27.993Z",
+      "duration_ms": 793395
+    },
+    {
+      "agent_id": "aff832dc822257fa5",
+      "agent_type": "oh-my-claudecode:executor",
+      "started_at": "2026-03-17T05:28:48.622Z",
+      "parent_mode": "autopilot",
+      "status": "failed",
+      "completed_at": "2026-03-17T05:30:26.736Z",
+      "duration_ms": 98114
+    },
+    {
+      "agent_id": "a52e063e4d96aa6df",
+      "agent_type": "oh-my-claudecode:executor-high",
+      "started_at": "2026-03-17T05:29:49.286Z",
+      "parent_mode": "autopilot",
+      "status": "failed",
+      "completed_at": "2026-03-17T05:40:52.692Z",
+      "duration_ms": 663406
+    },
+    {
+      "agent_id": "aa34191b5edfce124",
+      "agent_type": "oh-my-claudecode:executor-high",
+      "started_at": "2026-03-17T05:42:44.663Z",
+      "parent_mode": "autopilot",
+      "status": "failed",
+      "completed_at": "2026-03-17T05:47:37.288Z",
+      "duration_ms": 292625
+    },
+    {
+      "agent_id": "a72d2173b9baa2398",
+      "agent_type": "oh-my-claudecode:architect",
+      "started_at": "2026-03-17T08:42:26.854Z",
+      "parent_mode": "autopilot",
+      "status": "failed",
+      "completed_at": "2026-03-17T09:00:12.717Z",
+      "duration_ms": 1065863
+    },
+    {
+      "agent_id": "acc78f822792d60b2",
+      "agent_type": "oh-my-claudecode:executor-high",
+      "started_at": "2026-03-17T23:53:17.747Z",
+      "parent_mode": "none",
+      "status": "failed",
+      "completed_at": "2026-03-18T00:00:01.843Z",
+      "duration_ms": 404096
+    }
+  ],
+  "total_spawned": 13,
+  "total_completed": 0,
+  "total_failed": 13,
+  "last_updated": "2026-03-18T00:00:01.844Z"
+}
