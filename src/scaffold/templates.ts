@@ -28,7 +28,7 @@ npx onion-check
 ## Learn More
 
 - [The Onion Architecture Spec](https://github.com/arkbridge/onion-architecture)
-- [The Onion Architecture Article](https://michaeldavidson.io/onion-architecture) by Michael Davidson
+- [The Onion Architecture Article](https://arkbridge.co/onion-architecture) by Michael Davidson
 - [SkillStack](https://skillstack.me) — Production-ready AI skills
 `;
 }
