@@ -74,7 +74,7 @@ function getLayerFixGuidance(layerNumber: number, result: LayerResult): object {
 export function createServer(): McpServer {
   const server = new McpServer({
     name: 'onion-architecture',
-    version: '2.0.0',
+    version: '2.1.0',
   });
 
   // onion_scan — Scan a project for all 8 architecture layers

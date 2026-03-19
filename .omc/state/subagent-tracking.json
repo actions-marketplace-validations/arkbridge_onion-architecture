@@ -125,10 +125,19 @@
       "status": "failed",
       "completed_at": "2026-03-19T13:55:55.902Z",
       "duration_ms": 620619
+    },
+    {
+      "agent_id": "a944a367c98566b07",
+      "agent_type": "oh-my-claudecode:architect",
+      "started_at": "2026-03-19T14:09:04.537Z",
+      "parent_mode": "none",
+      "status": "failed",
+      "completed_at": "2026-03-19T14:15:24.683Z",
+      "duration_ms": 380146
     }
   ],
-  "total_spawned": 14,
+  "total_spawned": 15,
   "total_completed": 0,
-  "total_failed": 14,
-  "last_updated": "2026-03-19T13:55:55.903Z"
+  "total_failed": 15,
+  "last_updated": "2026-03-19T14:15:24.684Z"
 }
