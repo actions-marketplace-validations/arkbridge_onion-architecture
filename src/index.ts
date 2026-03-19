@@ -34,3 +34,9 @@ export { getHistory, recordScan, initOnionDir, diffScans, getLastScan } from './
 export type { HistoryEntry, ArchitectureHistory, ScanDiff } from './history/tracker.js';
 export { generateArchitectureContext } from './generators/claude-integration.js';
 export { installPreCommitHook, generatePreCommitHook } from './hooks/pre-commit.js';
+
+// v2.2 — Living Operational Layer System
+export { generateOperationalDoc } from './generators/operational-docs.js';
+export { generateRoadmap } from './generators/roadmap.js';
+export { generateAlerts } from './generators/alerts.js';
+export type { Alert } from './generators/alerts.js';

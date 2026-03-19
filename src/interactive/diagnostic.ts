@@ -1,3 +1,5 @@
+import { mkdir, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { colors } from '../core/colors.js';
 import { LAYERS } from '../core/layers.js';
 import { detectLayer } from '../scanner/detectors.js';
@@ -7,12 +9,17 @@ import { printBanner } from '../core/banner.js';
 import { readConfig, createDefaultConfig } from '../core/config.js';
 import { generateLayer, getGenerator } from '../generators/index.js';
 import { ask, confirm, closePrompt } from './prompt.js';
-import { saveLayerDoc, saveSummaryDoc } from '../generators/layer-docs.js';
+import { saveSummaryDoc } from '../generators/layer-docs.js';
+import { generateOperationalDoc } from '../generators/operational-docs.js';
+import { generateRoadmap } from '../generators/roadmap.js';
+import { generateAlerts, formatAlertsMarkdown } from '../generators/alerts.js';
 import { runIntake, loadContext, saveContext } from './intake.js';
 import { getLayerBriefing, getContextualRecommendations } from './consultant.js';
 import type { Recommendation } from './consultant.js';
 import type { ProjectContext } from './intake.js';
 import type { LayerResult, ConsistencyIssue } from '../core/types.js';
+import type { HistoryEntry, ScanDiff } from '../history/tracker.js';
+import type { Alert } from '../generators/alerts.js';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -225,15 +232,15 @@ export async function runInteractiveDiagnostic(directory: string): Promise<void>
       }
     }
 
-    // ---- Save layer doc ----
-    const docPath = await saveLayerDoc(directory, {
-      result,
-      recommendations: recs,
-      fixed,
-      fixedFiles,
-    });
-    allDocPaths.push(docPath);
-    console.log(c.dim(`  \u2192 Saved: ${docPath.replace(directory + '/', '')}`));
+    // ---- Save operational doc ----
+    const reportDir = join(directory, 'onion-report');
+    await mkdir(reportDir, { recursive: true });
+    const opDocFilename = `layer-${layer.number}-${layer.slug}.md`;
+    const opDocPath = join(reportDir, opDocFilename);
+    const opDocContent = generateOperationalDoc(layer.number, result, projectContext, undefined);
+    await writeFile(opDocPath, opDocContent);
+    allDocPaths.push(opDocPath);
+    console.log(c.dim(`  \u2192 Saved: ${opDocPath.replace(directory + '/', '')}`));
 
     // ---- Continue prompt ----
     console.log('');
@@ -292,15 +299,91 @@ export async function runInteractiveDiagnostic(directory: string): Promise<void>
 
   // 7. Save summary doc
   const summaryPath = await saveSummaryDoc(directory, report, consistencyIssues);
+
+  // 7b. Generate and save roadmap
+  const roadmapContent = generateRoadmap(report, projectContext, consistencyIssues);
+  const roadmapDir = join(directory, 'onion-report');
+  await mkdir(roadmapDir, { recursive: true });
+  const roadmapPath = join(roadmapDir, 'ROADMAP.md');
+  await writeFile(roadmapPath, roadmapContent);
+
+  // 7c. Generate alerts
+  let lastScanEntry: HistoryEntry | undefined;
+  let scanDiff: ScanDiff | undefined;
+  try {
+    const { getLastScan, diffScans } = await import('../history/tracker.js');
+    const prev = await getLastScan(directory);
+    if (prev) {
+      lastScanEntry = prev;
+      const currentEntry: HistoryEntry = {
+        timestamp: report.timestamp,
+        score: report.score,
+        weightedScore: report.weightedScore,
+        maxWeightedScore: report.maxWeightedScore,
+        layers: report.layers.map(l => ({
+          number: l.layer.number,
+          name: l.layer.name,
+          detected: l.detected,
+          contentScore: l.contentScore,
+        })),
+        consistencyIssues: consistencyIssues.length,
+        summary: '',
+      };
+      scanDiff = diffScans(prev, currentEntry);
+    }
+  } catch {
+    // Non-fatal — history may not exist yet
+  }
+
+  const alerts = generateAlerts(results, projectContext, scanDiff, lastScanEntry);
+
+  // Save alerts
+  const alertsContent = formatAlertsMarkdown(alerts);
+  const alertsPath = join(roadmapDir, 'ALERTS.md');
+  await writeFile(alertsPath, alertsContent);
+
+  // Display alerts
+  if (alerts.length > 0) {
+    console.log('');
+    console.log(c.bold(c.yellow('  \u2550'.repeat(55))));
+    console.log(c.bold(c.yellow('  ALERTS')));
+    console.log(c.bold(c.yellow('  \u2550'.repeat(55))));
+    console.log('');
+
+    for (const alert of alerts) {
+      let icon: string;
+      let colorFn: (t: string) => string;
+      switch (alert.severity) {
+        case 'critical':
+          icon = '\u26A0';
+          colorFn = c.red;
+          break;
+        case 'warning':
+          icon = '\u26A0';
+          colorFn = c.yellow;
+          break;
+        case 'info':
+          icon = '\u2139';
+          colorFn = c.cyan;
+          break;
+      }
+      console.log(colorFn(`  ${icon} ${alert.severity.toUpperCase()}: ${alert.title}`));
+      console.log(c.dim(`    ${alert.action}`));
+      console.log('');
+    }
+  }
+
   console.log(c.dim('  \u2500'.repeat(50)));
   console.log('');
   console.log(c.bold('  Reports saved to:'));
   console.log(c.cyan(`  ${summaryPath.replace(directory + '/', '')}`));
+  console.log(c.cyan(`  ${roadmapPath.replace(directory + '/', '')}`));
+  console.log(c.cyan(`  ${alertsPath.replace(directory + '/', '')}`));
   for (const dp of allDocPaths) {
     console.log(c.dim(`  ${dp.replace(directory + '/', '')}`));
   }
   console.log('');
-  console.log(c.dim('  These documents are permanent references for your project.'));
+  console.log(c.dim('  These documents are living references for your project.'));
   console.log(c.dim('  Re-run ') + c.cyan('npx onion-check') + c.dim(' any time to update them.'));
   console.log('');
 

@@ -2,6 +2,8 @@ import { colors } from '../core/colors.js';
 import { scan } from '../scanner/index.js';
 import { checkConsistency } from '../scanner/consistency.js';
 import { getLastScan, diffScans, recordScan, initOnionDir } from './tracker.js';
+import { generateAlerts } from '../generators/alerts.js';
+import { loadContext } from '../interactive/intake.js';
 import type { HistoryEntry } from './tracker.js';
 import type { OnionReport } from '../core/types.js';
 
@@ -125,4 +127,53 @@ export async function showStatus(directory: string): Promise<void> {
     console.log(c.green(`  \u2713 All layers present and healthy. You built the whole onion.`));
   }
   console.log('');
+
+  // Alerts
+  const projectContext = await loadContext(directory);
+  if (projectContext) {
+    let scanDiff = undefined;
+    if (lastScan) {
+      const currentEntry: HistoryEntry = {
+        timestamp: report.timestamp,
+        score: report.score,
+        weightedScore: report.weightedScore,
+        maxWeightedScore: report.maxWeightedScore,
+        layers: report.layers.map(l => ({
+          number: l.layer.number,
+          name: l.layer.name,
+          detected: l.detected,
+          contentScore: l.contentScore,
+        })),
+        consistencyIssues: consistencyIssues.length,
+        summary: '',
+      };
+      scanDiff = diffScans(lastScan, currentEntry);
+    }
+
+    const alerts = generateAlerts(report.layers, projectContext, scanDiff, lastScan ?? undefined);
+
+    if (alerts.length > 0) {
+      console.log(c.bold('  Alerts:'));
+      for (const alert of alerts) {
+        let icon: string;
+        let colorFn: (t: string) => string;
+        switch (alert.severity) {
+          case 'critical':
+            icon = '\u26A0';
+            colorFn = c.red;
+            break;
+          case 'warning':
+            icon = '\u26A0';
+            colorFn = c.yellow;
+            break;
+          case 'info':
+            icon = '\u2139';
+            colorFn = c.cyan;
+            break;
+        }
+        console.log(colorFn(`  ${icon} ${alert.severity.toUpperCase()}: ${alert.title}`));
+      }
+      console.log('');
+    }
+  }
 }
