@@ -337,7 +337,7 @@ Add the badge to your README:
 
 ## The Full Article
 
-This tool implements the framework described in [The Onion Architecture](https://arkbridge.co/onion-architecture) by Michael Davidson. The article covers why each layer exists, what breaks without it, and patterns from 30+ production deployments across industries.
+This tool implements the framework described in [The Onion Architecture](https://docs.google.com/document/d/1a-PB__hxkDaPkZHsW2tZg2DmwdopNdxEzB9gczk8UTs/edit) by Michael Davidson. The article covers why each layer exists, what breaks without it, and patterns from 30+ production deployments across industries.
 
 ---
 
