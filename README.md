@@ -4,7 +4,7 @@
 
 ![Onion Score](https://img.shields.io/badge/onion--score-8%2F8-brightgreen?style=for-the-badge)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
-[![npm](https://img.shields.io/npm/v/onion-architecture?style=flat-square)](https://www.npmjs.com/package/onion-architecture)
+[![npm](https://img.shields.io/npm/v/onion-check?style=flat-square)](https://www.npmjs.com/package/onion-check)
 
 Every AI system that works in production is an onion. It has layers. Each layer wraps around the one inside it. Each layer adds a dimension of capability that the layer beneath it can't provide on its own. Most people are building a single layer and calling it a system.
 
@@ -297,7 +297,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: onion-architecture/check@v1
+      - uses: arkbridge/onion-architecture@v1
         with:
           audit: true
           fail-below: 4    # Fail PR if score drops below 4
